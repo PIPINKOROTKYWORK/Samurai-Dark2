@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' https://telegram.org/js/telegram-web-app.js https://cdn.richads.com https://api.richads.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com;
+    font-src https://fonts.gstatic.com;
+    img-src 'self' https: https://img.richads.com;
+    connect-src 'self' https://api.richads.com https://events.richads.com https://samurai-dark.vercel.app https://*.vercel.app;
+    frame-ancestors https://web.telegram.org https://t.me https://telegram.org;
+    form-action 'none';
+    base-uri 'none';
+  ">
+  <title>SAMURAI DARK Mini App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.richads.com/js/richads.min.js"></script>
+</head>
+<body>
+  <h1 class="header">SAMURAI DARK</h1>
+
+  <div id="shop" class="section" role="region" aria-label="Магазин кейсов">
+    <div class="card">
+      <h2>Магазин Кейсов</h2>
+      <div class="case-item" data-case="Малый Дракон" role="button" tabindex="0" aria-label="Открыть кейс Малый Дракон за 520 монет">
+        <div>🐉 Малый Дракон</div>
+        <div class="price">520 🪙</div>
+      </div>
+      <div class="case-item" data-case="Дракон Ветра" role="button" tabindex="0" aria-label="Открыть кейс Дракон Ветра за 790 монет">
+        <div>🌀 Дракон Ветра</div>
+        <div class="price">790 🪙</div>
+      </div>
+      <div class="case-item" data-case="Императорский Дракон" role="button" tabindex="0" aria-label="Открыть кейс Императорский Дракон за 1200 монет">
+        <div>👑 Императорский Дракон</div>
+        <div class="price">1200 🪙</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="referral" class="section" role="region" aria-label="Реферальная программа">
+    <div class="card">
+      <h2>Рефералка</h2>
+      <p>🪙 <strong id="coins">0</strong> Драконьих монет</p>
+      <p>👥 Рефералов: <strong id="refCount">0</strong></p>
+      <p style="color:#ffd700;margin:8px 0;">🎁 За каждого друга — <strong>110 монет!</strong></p>
+      <button class="btn" id="shareRef" aria-label="Поделиться реферальной ссылкой">Поделиться ссылкой</button>
+    </div>
+  </div>
+
+  <div id="leaderboards" class="section" role="region" aria-label="Лидерборды">
+    <div class="card">
+      <h2>🏆 Лидерборды</h2>
+      <h3>🔝 Топ Рефералов</h3>
+      <div id="leaderboardList">
+        <p>Напиши <b>/top</b> в боте</p>
+      </div>
+      <h3>💰 Топ по заработку</h3>
+      <div id="leaderboardAdsList">
+        <p>Напиши <b>/topads</b> в боте</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="earn" class="section" role="region" aria-label="Заработок">
+    <div class="card">
+      <h2>💰 Заработок</h2>
+      <p>Смотри рекламу и получай монеты!</p>
+      <div class="ad-item" id="watchAdBtn" role="button" tabindex="0" aria-label="Посмотреть рекламу и получить 30 монет">
+        <div>▶️ Посмотреть рекламу</div>
+        <div class="ad-reward">+30 🪙</div>
+      </div>
+      <p style="text-align:center; margin-top:12px; color:#aaa;">
+        Сегодня: <strong id="adViews">0</strong> просмотров
+      </p>
+    </div>
+  </div>
+
+  <div id="donate" class="section" role="region" aria-label="Пополнение баланса">
+    <div class="card">
+      <h2>Пополнение 💳</h2>
+      <p>Оплати через <b>@criptobot</b>:</p>
+      <ol style="text-align:left; margin:12px 0; padding-left:20px;">
+        <li>Нажми кнопку ниже</li>
+        <li>Перейди в @criptobot</li>
+        <li>Оплати любую сумму</li>
+        <li><b>Скопируй ссылку на чек</b> из уведомления</li>
+        <li>Вставь её в поле ниже</li>
+      </ol>
+      <div style="margin:15px 0;">
+        <input type="text" id="donateLinkInput" placeholder="Вставьте ссылку на чек..." style="width:100%; padding:12px; border-radius:10px; border:1px solid #ffd700; background:rgba(30,10,5,0.8); color:white; font-size:1rem;">
+        <p style="font-size:0.85rem; color:#aaa; margin-top:8px;">
+          Пример: <code>https://t.me/CryptoBot?start=IVr7dK2b</code>
+        </p>
+      </div>
+      <button class="btn btn-donate" id="submitDonateLink" aria-label="Отправить ссылку на чек">📤 Отправить чек</button>
+      <p style="font-size:0.9rem; color:#aaa; margin-top:15px;">
+        💡 За каждые 10 RUB вы получите 100 монет!<br>
+        📌 Ссылка будет проверена и залогирована в канале.
+      </p>
+    </div>
+  </div>
+
+  <div id="minushka" class="section" role="region" aria-label="Минюшка">
+    <div class="card">
+      <h2>Минюшка 🧸</h2>
+      <div id="minushkaReward">Открой кейс, чтобы увидеть награду!</div>
+    </div>
+  </div>
+
+  <div class="bottom-nav" role="navigation" aria-label="Навигация по разделам">
+    <div class="nav-item" data-target="shop" role="button" tabindex="0" aria-label="Магазин"><div>Магазин</div></div>
+    <div class="nav-item" data-target="referral" role="button" tabindex="0" aria-label="Рефералка"><div>Реф</div></div>
+    <div class="nav-item" data-target="leaderboards" role="button" tabindex="0" aria-label="Лидерборды"><div>Топы</div></div>
+    <div class="nav-item" data-target="earn" role="button" tabindex="0" aria-label="Заработок"><div>Зараб</div></div>
+    <div class="nav-item" data-target="donate" role="button" tabindex="0" aria-label="Донат"><div>Донат</div></div>
+    <div class="nav-item" data-target="minushka" role="button" tabindex="0" aria-label="Минюшка"><div>Миню</div></div>
+  </div>
+
+  <div id="caseAnimationOverlay" aria-hidden="true">
+    <div style="font-size:4rem;">🎁</div>
+    <div id="rewardDisplay"></div>
+  </div>
+
+  <div id="loadingOverlay" role="status" aria-live="polite">Загрузка...</div>
+
+  <script>
+    if (!window.Telegram?.WebApp) {
+      document.body.innerHTML = `<div style="padding:40px;text-align:center;color:#fff;background:#000;font-family:sans-serif;">🔒 Только через Telegram Mini App!<br>Запустите через @samuraipipin_bot</div>`;
+      throw new Error("Not from Telegram Mini App");
+    }
+
+    const logger = { 
+      log: (...a) => console.log("[SAMURAI]", ...a), 
+      warn: (...a) => console.warn("[SAMURAI] ⚠️", ...a), 
+      error: (...a) => console.error("[SAMURAI] ❌", ...a) 
+    };
+    const STORAGE_KEY = 'samurai_dark_state_v8';
+    let appState = { coins: 0, referrals: 0, adViews: 0, lastAdDay: null, lastReward: null };
+    let isAnimating = false;
+    let richadsInitialized = false;
+    const WEBAPP_DATA_MAX_SIZE = 4096;
+
+    const RICHADS_PUBLISHER_ID = "1000901";
+
+    function checkOnline() {
+      if (!navigator.onLine) {
+        Telegram.WebApp?.showAlert?.("❌ Нет подключения к интернету");
+        return false;
+      }
+      return true;
+    }
+
+    async function fetchBalanceFromBackend() {
+      return {
+        coins: 0,
+        referrals: 0,
+        adViews: 0,
+        lastAdDay: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState.lastReward = parsed.lastReward || null;
+          appState.lastAdDay = parsed.lastAdDay || null;
+          logger.log("Загружены визуальные данные из localStorage");
+        }
+      } catch (e) { logger.warn("loadState:", e); }
+    }
+
+    function saveState() {
+      try {
+        const safeState = {
+          lastReward: appState.lastReward,
+          lastAdDay: appState.lastAdDay
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
+      } catch (e) { logger.warn("saveState error:", e); }
+    }
+
+    function showLoading(show = true) {
+      document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
+    }
+
+    function safeSendData(payload) {
+      if (!checkOnline()) return Promise.resolve(false);
+      
+      const payloadStr = JSON.stringify(payload);
+      const size = new Blob([payloadStr]).size;
+      if (size > WEBAPP_DATA_MAX_SIZE) {
+        Telegram.WebApp?.showAlert?.(`❌ Данные слишком большие (${size} байт)`);
+        return Promise.resolve(false);
+      }
+      
+      showLoading(true);
+      return new Promise(resolve => {
+        try {
+          Telegram.WebApp.sendData(payloadStr, () => {
+            showLoading(false);
+            resolve(true);
+          });
+        } catch (e) {
+          logger.error("sendData error:", e);
+          Telegram.WebApp?.showAlert?.("⚠️ Ошибка отправки");
+          showLoading(false);
+          resolve(false);
+        }
+      });
+    }
+
+    function updateUI() {
+      document.getElementById('coins')?.textContent = appState.coins;
+      document.getElementById('refCount')?.textContent = appState.referrals;
+      document.getElementById('adViews')?.textContent = appState.adViews;
+      saveState();
+    }
+
+    (async () => {
+      try {
+        if (!checkOnline()) return;
+        const WebApp = window.Telegram.WebApp;
+        WebApp.ready(); 
+        WebApp.expand();
+        WebApp.setHeaderColor('#0d0903');
+        WebApp.setBackgroundColor('#0d0903');
+        
+        loadState();
+
+        const minushkaReward = document.getElementById('minushkaReward');
+        if (minushkaReward && appState.lastReward) {
+          minushkaReward.innerHTML = `<p>🎉 Твой приз:</p><div style="font-size:3rem;">${appState.lastReward}</div>`;
+        }
+
+        const initDataUnsafe = WebApp.initDataUnsafe || {};
+        const user = initDataUnsafe.user || {};
+        const userId = (user && typeof user.id === 'number' && user.id > 0 && user.id < 1e16) ? user.id : null;
+        const BOT_USERNAME = "samuraipipin_bot";
+
+        WebApp.onEvent('back_button_pressed', () => {
+          if (isAnimating) {
+            isAnimating = false;
+            document.getElementById('caseAnimationOverlay')?.classList.remove('active');
+          }
+        });
+
+        async function animateCase(caseName) {
+          if (isAnimating || !userId) return;
+          isAnimating = true;
+          const overlay = document.getElementById('caseAnimationOverlay');
+          const rewardEl = document.getElementById('rewardDisplay');
+          if (!overlay || !rewardEl) { isAnimating = false; return; }
+          overlay.classList.add('active');
+          rewardEl.textContent = '...';
+          try {
+            await new Promise(r => setTimeout(r, 1000));
+            let reward = Math.random() < 0.05 && caseName === "Императорский Дракон" ? "NFT" :
+                         caseName === "Императорский Дракон" ? (Math.random() < 0.5 ? "💍" : "💎") :
+                         ["🧸","❤️","🎁","🌹","🎂"][Math.floor(Math.random()*5)];
+            rewardEl.textContent = reward;
+            await new Promise(r => setTimeout(r, 2000));
+
+            const price = {"Малый Дракон":520,"Дракон Ветра":790,"Императорский Дракон":1200}[caseName];
+            if (appState.coins < price) {
+              WebApp?.showAlert?.("❌ Недостаточно монет! Обновите приложение.");
+              return;
+            }
+
+            const success = await safeSendData({
+              action: "open_case",
+              case_name: caseName,
+              coins_spent: price,
+              reward: reward
+            });
+
+            if (success) {
+              appState.coins -= price;
+              appState.lastReward = reward;
+              if (minushkaReward) {
+                minushkaReward.innerHTML = `<p>🎉 Твой приз:</p><div style="font-size:3rem;">${reward}</div>`;
+              }
+              showSection('minushka');
+              updateUI();
+            }
+          } catch (e) {
+            logger.error("animateCase error:", e);
+            WebApp?.showAlert?.("❌ Не удалось открыть кейс.");
+          } finally {
+            isAnimating = false;
+            if (overlay) overlay.classList.remove('active');
+          }
+        }
+
+        async function initRichAds() {
+          if (!window.RichAds) {
+            logger.warn("RichAds SDK не загружен");
+            document.getElementById('watchAdBtn').style.opacity = "0.6";
+            document.getElementById('watchAdBtn').style.pointerEvents = "none";
+            return false;
+          }
+          
+          try {
+            RichAds.init({
+              publisherId: RICHADS_PUBLISHER_ID,
+              onInitSuccess: () => {
+                logger.log("RichAds успешно инициализирован с ID: " + RICHADS_PUBLISHER_ID);
+                richadsInitialized = true;
+              },
+              onInitError: (error) => {
+                logger.error("RichAds init error:", error);
+              }
+            });
+            
+            await new Promise((resolve) => {
+              let attempts = 0;
+              const check = setInterval(() => {
+                attempts++;
+                if (richadsInitialized || attempts > 30) {
+                  clearInterval(check);
+                  resolve(richadsInitialized);
+                }
+              }, 100);
+            });
+            
+            return richadsInitialized;
+          } catch (e) {
+            logger.error("RichAds init failed:", e);
+            return false;
+          }
+        }
+
+        async function watchAd() {
+          if (!checkOnline()) return;
+          
+          const today = new Date().toISOString().split('T')[0];
+          if (appState.lastAdDay === today) {
+            WebApp?.showAlert?.("⏳ Заработок доступен 1 раз в день");
+            return;
+          }
+          
+          if (!richadsInitialized) {
+            WebApp?.showAlert?.("📢 Реклама недоступна. Попробуйте позже");
+            return;
+          }
+          
+          try {
+            showLoading(true);
+            
+            RichAds.showRewardedVideo({
+              placement: "samurai_reward",
+              onVideoComplete: async () => {
+                showLoading(false);
+                const success = await safeSendData({ 
+                  action: "watch_ad", 
+                  reward: 30 
+                });
+                
+                if (success) {
+                  appState.coins += 30;
+                  appState.adViews += 1;
+                  appState.lastAdDay = today;
+                  updateUI();
+                  
+                  WebApp?.showPopup?.({
+                    title: "✅ Успех!",
+                    message: "+30 🪙 за просмотр рекламы!"
+                  });
+                }
+              },
+              onVideoSkip: () => {
+                showLoading(false);
+                WebApp?.showAlert?.("❌ Реклама пропущена. Награда не начислена.");
+              },
+              onVideoError: (error) => {
+                showLoading(false);
+                logger.error("RichAds video error:", error);
+                WebApp?.showAlert?.("⚠️ Не удалось показать рекламу");
+              }
+            });
+            
+          } catch (error) {
+            showLoading(false);
+            logger.error("RichAds error:", error);
+            WebApp?.showAlert?.("⚠️ Не удалось показать рекламу");
+          }
+        }
+
+        function showSection(targetId) {
+          document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add('active');
+          document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+          const navItem = document.querySelector(`.nav-item[data-target="${targetId}"]`);
+          if (navItem) navItem.classList.add('active');
+        }
+
+        async function submitDonateLink() {
+          if (!checkOnline() || !userId) return;
+          
+          const input = document.getElementById('donateLinkInput');
+          const link = input.value.trim();
+          
+          if (!link) {
+            WebApp?.showAlert?.("❌ Вставьте ссылку на чек!");
+            return;
+          }
+          
+          if (!/^https?:\/\/t\.me\/(CryptoBot|BankeraBot|criptobot|CryptoTestnetBot)\?start=[a-zA-Z0-9_-]{5,}$/i.test(link)) {
+            WebApp?.showAlert?.("❌ Неверный формат ссылки!\nПример: https://t.me/CryptoBot?start=IVr7dK2b");
+            return;
+          }
+          
+          if (/<|>|"/.test(link)) {
+            WebApp?.showAlert?.("❌ Ссылка содержит запрещенные символы!");
+            return;
+          }
+          
+          const success = await safeSendData({
+            action: "donate_link",
+            link: link
+          });
+          
+          if (success) {
+            input.value = "";
+            WebApp?.showPopup?.({
+              title: "✅ Отправлено!",
+              message: "Ссылка на чек отправлена на проверку"
+            });
+          }
+        }
+
+        const balanceData = await fetchBalanceFromBackend();
+        appState.coins = balanceData.coins;
+        appState.referrals = balanceData.referrals;
+        appState.adViews = balanceData.adViews;
+        appState.lastAdDay = balanceData.lastAdDay;
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+          item.addEventListener('click', () => showSection(item.getAttribute('data-target')));
+        });
+
+        document.querySelectorAll('.case-item').forEach(el => {
+          el.addEventListener('click', () => {
+            if (!checkOnline() || isAnimating) return;
+            const caseName = el.dataset.case;
+            animateCase(caseName);
+          });
+        });
+
+        document.getElementById('watchAdBtn')?.addEventListener('click', () => checkOnline() && watchAd());
+        document.getElementById('shareRef')?.addEventListener('click', () => {
+          if (!checkOnline() || !userId) return;
+          const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${userId}`;
+          navigator.clipboard?.writeText(refLink)
+            .then(() => WebApp?.showPopup?.({title:'✅ Готово', message:'Ссылка скопирована!'}))
+            .catch(() => WebApp?.showAlert?.("❌ Не удалось скопировать"));
+        });
+        
+        document.getElementById('submitDonateLink')?.addEventListener('click', () => submitDonateLink());
+        document.getElementById('donateLinkInput')?.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') submitDonateLink();
+        });
+
+        updateUI();
+        await initRichAds();
+        showSection('shop');
+
+      } catch (error) {
+        logger.error("Init error:", error);
+        Telegram.WebApp?.showAlert?.("Ошибка инициализации. Перезапустите приложение.");
+      }
+    })();
+  </script>
+</body>
+</html>
